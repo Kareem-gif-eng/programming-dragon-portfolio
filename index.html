@@ -31,7 +31,6 @@
 
     <!-- المكتبات الأساسية -->
     <script src="https://unpkg.com/html5-qrcode"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
     
     <!-- خط Alexandria الرائع -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +44,6 @@
             -webkit-tap-highlight-color: transparent;
         }
         
-        /* تأثيرات تنقل فخمة */
         .tab-content {
             display: none;
         }
@@ -58,7 +56,6 @@
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* كود تخصيص السكرول بار ليناسب الطابع الليلي والذهبي */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -77,7 +74,7 @@
 </head>
 <body class="text-slate-200 min-h-screen relative overflow-x-hidden flex flex-col justify-between">
 
-<!-- ==================== شاشة الـ Splash Screen الذهبية الفخمة ==================== -->
+<!-- ==================== شاشة الـ Splash Screen ==================== -->
 <div id="splash-screen" class="fixed inset-0 bg-[#050507] z-50 flex flex-col items-center justify-center transition-all duration-1000 ease-in-out">
     <div class="text-center">
         <div class="inline-flex items-center justify-center w-28 h-28 bg-gradient-to-br from-neutral-800 to-neutral-950 text-gold rounded-[2.5rem] shadow-2xl shadow-gold/10 mb-6 border border-gold/20 animate-pulse">
@@ -93,26 +90,24 @@
     </div>
 </div>
 
-<!-- ==================== نافذة التنبيه الملكية (Toast Alert) ==================== -->
+<!-- ==================== نافذة التنبيه (Toast Alert) ==================== -->
 <div id="custom-toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-900/95 backdrop-blur-md border border-neutral-800 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 pointer-events-none opacity-0 -translate-y-4 max-w-[90%] w-auto">
     <div id="toast-icon-wrapper" class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"></div>
     <span id="toast-message" class="text-xs font-semibold whitespace-normal"></span>
 </div>
 
-<!-- ==================== الهيدر وقائمة التبويبات المتجاوبة ==================== -->
+<!-- ==================== الهيدر وقائمة التبويبات ==================== -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 opacity-0 transition-opacity duration-700 w-full" id="main-content">
     
-    <!-- الهيدر الرئيسي للمنصة -->
     <header class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4 pb-6 border-b border-neutral-900">
         <div class="text-center md:text-right">
             <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-1">لوحة القيادة والمحاسبة الإمبراطورية</span>
             <h1 class="text-2xl sm:text-3xl font-black text-white tracking-wide flex items-center justify-center md:justify-start gap-2">
-                الإمبراطور للبيع والمخازن
+                EX-SuperMarket POS
                 <span class="inline-block w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
             </h1>
         </div>
         
-        <!-- التبويبات المتجاوبة (تم إعادة صياغتها لتكون مريحة وسريعة التنقل) -->
         <nav class="flex flex-wrap justify-center gap-2 bg-neutral-950 p-1.5 rounded-2xl border border-neutral-800/80 max-w-full">
             <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="px-4 py-2 text-xs font-semibold rounded-xl transition duration-300 bg-gold text-neutral-950 shadow-md">لوحة التحكم</button>
             <button onclick="switchTab('pos')" id="tab-btn-pos" class="px-4 py-2 text-xs font-semibold rounded-xl transition duration-300 text-neutral-400 hover:text-white">نقطة البيع (POS)</button>
@@ -123,14 +118,13 @@
 
     <!-- ==================== 1. تبويب لوحة التحكم (Dashboard) ==================== -->
     <div id="tab-dashboard" class="tab-content active space-y-6">
-        <!-- كروت الإحصاءات السريعة والمجسمة -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-luxury border border-neutral-800 p-5 rounded-2xl shadow-xl">
                 <span class="text-[10px] text-neutral-500 font-bold block uppercase">رأس المال بالمخزن</span>
                 <span id="dash-total-capital" class="text-lg sm:text-xl font-black text-white block mt-1">0.00 ج</span>
             </div>
             <div class="bg-luxury border border-neutral-800 p-5 rounded-2xl shadow-xl">
-                <span class="text-[10px] text-gold font-bold block uppercase">الأرباح المتوقعة للجرد</span>
+                <span class="text-[10px] text-gold font-bold block uppercase">الأرباح المتوقعة للسلع</span>
                 <span id="dash-expected-profit" class="text-lg sm:text-xl font-black text-gold block mt-1">0.00 ج</span>
             </div>
             <div class="bg-luxury border border-neutral-800 p-5 rounded-2xl shadow-xl">
@@ -143,9 +137,7 @@
             </div>
         </div>
 
-        <!-- تخطيط تفاعلي للوحة المراقبة السريعة -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- المؤشر الدائري الفخم للمبيعات والمكسب -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl flex flex-col items-center justify-center text-center">
                 <h3 class="text-xs font-bold text-neutral-300 mb-6 uppercase tracking-wider">معدل العائد على الاستثمار الحالي</h3>
                 <div class="relative w-32 h-32">
@@ -158,52 +150,44 @@
                         <span class="text-[8px] text-neutral-500 uppercase font-bold">صافي الفائدة</span>
                     </div>
                 </div>
-                <p class="text-[10px] text-neutral-400 mt-4 leading-relaxed max-w-[200px]">يحسب هذا المؤشر النسبة المئوية لصافي الربح المتوقع مقارنة بتكاليف البضائع الإجمالية المدفوعة بالمخزن.</p>
+                <p class="text-[10px] text-neutral-400 mt-4 leading-relaxed max-w-[200px]">نسبة الأرباح المتوقعة مقارنة بتكاليف البضائع الإجمالية المدفوعة بالمخزن.</p>
             </div>
 
-            <!-- سجل الفواتير والمبيعات الأخيرة السريعة -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-2">
                 <h3 class="text-xs font-bold text-gold mb-4 flex items-center justify-between">
                     <span>الفواتير والمبيعات الأخيرة اليوم</span>
                     <button onclick="clearSalesHistory()" class="text-[9px] text-rose-400 bg-rose-500/5 px-2.5 py-1 rounded-lg border border-rose-500/10 hover:bg-rose-500/10 transition">تفريغ السجل</button>
                 </h3>
-                <div id="recent-sales-list" class="space-y-3 max-h-60 overflow-y-auto pr-1 text-xs">
-                    <!-- الفواتير تضاف هنا تلقائياً -->
-                </div>
+                <div id="recent-sales-list" class="space-y-3 max-h-60 overflow-y-auto pr-1 text-xs"></div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 2. تبويب نقطة البيع السريعة (POS) ==================== -->
+    <!-- ==================== 2. تبويب نقطة البيع (POS) ==================== -->
     <div id="tab-pos" class="tab-content space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- سلة المشتريات للكاشير -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-8 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-neutral-800/60">
                     <h3 class="text-xs font-black text-white tracking-wide">سلة الفاتورة الحالية</h3>
                     <button onclick="clearBasket()" class="text-[9px] text-neutral-400 hover:text-rose-400 transition">تفريغ السلة 🗑️</button>
                 </div>
 
-                <!-- شريط بحث وسريع لإضافة الباركود مباشرة -->
                 <div class="flex gap-2">
-                    <input type="text" id="pos-barcode-search" placeholder="امسح أو اكتب الباركود لإضافته فوراً للسلة" class="flex-grow bg-neutral-950 border border-neutral-800/80 focus:border-gold/50 p-3 rounded-xl outline-none text-xs text-white" onkeydown="if(event.key==='Enter') addToBasketByBarcode(this.value)">
+                    <input type="text" id="pos-barcode-search" placeholder="امسح أو اكتب الباركود واضغط Enter" class="flex-grow bg-neutral-950 border border-neutral-800/80 focus:border-gold/50 p-3 rounded-xl outline-none text-xs text-white" onkeydown="if(event.key==='Enter') { event.preventDefault(); addToBasketByBarcode(this.value); }">
                     <button onclick="addToBasketByBarcode(document.getElementById('pos-barcode-search').value)" class="bg-gold text-neutral-950 px-4 rounded-xl font-bold text-xs hover:bg-gold-light transition active:scale-95">إضافة</button>
                 </div>
 
-                <!-- قائمة المنتجات المحشوة بداخل الفاتورة -->
                 <div id="basket-items" class="space-y-3 max-h-[22rem] overflow-y-auto pr-1">
-                    <!-- سلع الفاتورة تضاف هنا -->
                     <div class="text-center py-12 text-xs text-neutral-500">قم بمسح الباركود أو اختر السلع لتجهيز الفاتورة.</div>
                 </div>
 
-                <!-- حساب الإجماليات، الخصم وضريبة المبيعات -->
                 <div class="bg-neutral-950/60 p-4 rounded-2xl border border-neutral-900 space-y-2 text-xs">
                     <div class="flex justify-between text-neutral-400">
                         <span>إجمالي قيمة المبيعات:</span>
                         <span id="pos-subtotal">0.00 ج</span>
                     </div>
                     <div class="flex justify-between items-center text-neutral-400">
-                        <span>خصم مباشر إضافي (ج):</span>
+                        <span>خصم مباشر (ج):</span>
                         <input type="number" id="pos-discount" value="0" class="w-16 bg-neutral-900 text-center text-white border border-neutral-800 rounded px-1.5 py-0.5 text-xs outline-none" oninput="updateBasketTotal()">
                     </div>
                     <div class="flex justify-between text-gold font-bold text-sm pt-2 border-t border-neutral-900">
@@ -212,25 +196,16 @@
                     </div>
                 </div>
 
-                <!-- إنهاء الفاتورة (نقدي أو آجل) -->
                 <div class="grid grid-cols-2 gap-3 pt-2">
-                    <button onclick="checkoutInvoice('cash')" class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl text-xs hover:shadow-lg transition active:scale-95">
-                        دفع كاش (نقدي) 💸
-                    </button>
-                    <button onclick="checkoutInvoice('credit')" class="bg-neutral-900 hover:bg-neutral-850 text-rose-400 border border-rose-500/20 font-bold py-3.5 px-4 rounded-xl text-xs transition active:scale-95">
-                        تسجيل بيع آجل (دين) 💳
-                    </button>
+                    <button onclick="checkoutInvoice('cash')" class="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl text-xs hover:shadow-lg transition active:scale-95">دفع كاش (نقدي) 💸</button>
+                    <button onclick="checkoutInvoice('credit')" class="bg-neutral-900 hover:bg-neutral-850 text-rose-400 border border-rose-500/20 font-bold py-3.5 px-4 rounded-xl text-xs transition active:scale-95">تسجيل بيع آجل (دين) 💳</button>
                 </div>
             </div>
 
-            <!-- المنتجات المسجلة لسهولة الضغط والاختيار السريع -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-4 space-y-4">
                 <h3 class="text-xs font-bold text-gold">اختر صنف للبيع المباشر</h3>
                 <input type="text" id="search-pos-products" placeholder="البحث باسم السلعة..." class="w-full bg-neutral-950 border border-neutral-800/80 focus:border-gold/50 p-2.5 rounded-xl outline-none text-[11px] text-white" oninput="renderPOSProductSelector()">
-                
-                <div id="pos-quick-selector" class="grid grid-cols-1 gap-2 max-h-[32rem] overflow-y-auto pr-1">
-                    <!-- أزرار الاختيار السريع تولد هنا -->
-                </div>
+                <div id="pos-quick-selector" class="grid grid-cols-1 gap-2 max-h-[32rem] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
@@ -238,22 +213,18 @@
     <!-- ==================== 3. تبويب المخزن والجرد (Inventory) ==================== -->
     <div id="tab-inventory" class="tab-content space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- تسجيل سلعة جديدة أو تعديل سلع السوبر ماركت -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-5 space-y-4">
-                <h3 class="text-xs font-bold text-gold pb-2 border-b border-neutral-800/60 flex items-center justify-between">
-                    <span>جرد وإدخال البضاعة للمخزن</span>
-                    <button onclick="startScanner()" class="text-[10px] text-gold bg-gold/5 border border-gold/10 px-3 py-1 rounded-lg">فتح الكاميرا 📷</button>
-                </h3>
-
-                <!-- الكاميرا وعرض المعاينات المدمجة -->
-                <div id="reader" class="rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 bg-black"></div>
-                <p id="scan-result" class="text-center font-bold text-gold text-xs"></p>
-                <div id="preview-container" class="hidden bg-neutral-900/50 p-2 rounded-xl border border-neutral-800">
-                    <img id="preview" class="rounded-xl w-full object-cover max-h-32" alt="معاينة الفاتورة">
+                <div class="flex items-center justify-between pb-2 border-b border-neutral-800/60">
+                    <h3 class="text-xs font-bold text-gold">جرد وإدخال البضاعة للمخزن</h3>
+                    <button onclick="toggleScanner()" id="scanner-btn" class="text-[10px] text-neutral-950 bg-gold border border-gold/10 px-3 py-1 rounded-lg font-bold">فتح كاميرا الباركود 📷</button>
                 </div>
-                <div id="status" class="text-center text-[10px] font-bold text-gold/80 animate-pulse"></div>
 
-                <!-- حقول تعبئة مواصفات السلعة وجملتها -->
+                <!-- منطقة قارئ الباركود -->
+                <div id="reader-wrapper" class="hidden space-y-2">
+                    <div id="reader" class="rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 bg-black"></div>
+                    <p id="scan-result" class="text-center font-bold text-gold text-xs"></p>
+                </div>
+
                 <div class="space-y-3 text-xs">
                     <div class="grid grid-cols-2 gap-2">
                         <div>
@@ -262,7 +233,7 @@
                         </div>
                         <div>
                             <label class="text-[10px] text-neutral-400 mb-1 block">باركود السلعة</label>
-                            <input type="text" id="barcode" placeholder="باركود الصنف" class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none" oninput="checkPriceHistory(this.value)">
+                            <input type="text" id="barcode" placeholder="امسح أو اكتب الباركود" class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none" oninput="checkPriceHistory(this.value)">
                         </div>
                     </div>
 
@@ -298,40 +269,30 @@
                         <input type="number" id="sellingPrice" placeholder="0.00" class="w-full bg-gold/5 border border-gold/20 p-2.5 rounded-xl text-gold font-bold outline-none focus:bg-gold/10 text-sm">
                     </div>
 
-                    <!-- تنبيه مقارنة السعر بالقديم -->
                     <div id="price-alert" class="hidden p-3 rounded-xl text-[10px] font-semibold border"></div>
 
-                    <button onclick="saveProduct()" class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-neutral-950 font-bold py-3.5 rounded-xl transition shadow-xl shadow-gold/5 text-xs">
-                        حفظ السلعة ومراجعة البيانات
-                    </button>
+                    <button onclick="saveProduct()" class="w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-neutral-950 font-bold py-3.5 rounded-xl transition shadow-xl shadow-gold/5 text-xs">حفظ السلعة وتحديث المخزون</button>
                 </div>
             </div>
 
-            <!-- عرض وحذف قائمة سلع المخزن والجرد المتقدم -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-7 space-y-4">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-neutral-800/60">
                     <h3 class="text-xs font-black text-white">إجمالي الجرد الفعلي للمخازن</h3>
                     <div class="flex gap-2 w-full sm:w-auto">
                         <input type="text" id="search-inventory" placeholder="ابحث باسم السلعة..." class="bg-neutral-950 border border-neutral-800 p-2 rounded-lg text-xs outline-none text-white w-full sm:w-40" oninput="loadDashboard()">
-                        <button onclick="exportToExcel()" class="bg-neutral-900 border border-neutral-800 text-neutral-300 px-3 py-2 rounded-lg text-xs flex items-center gap-1.5 hover:bg-neutral-850">إكسيل</button>
+                        <button onclick="exportToExcel()" class="bg-neutral-900 border border-neutral-800 text-neutral-300 px-3 py-2 rounded-lg text-xs hover:bg-neutral-850">إكسيل 📊</button>
                     </div>
                 </div>
-
-                <!-- سلع الجرد الفعلي -->
-                <div id="modern-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[30rem] overflow-y-auto pr-1">
-                    <!-- سلع المخزن -->
-                </div>
+                <div id="modern-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[30rem] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 4. تبويب الديون والآجل (Credit Registry) ==================== -->
+    <!-- ==================== 4. تبويب الديون والآجل ==================== -->
     <div id="tab-credit" class="tab-content space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- تسجيل مديونية جديدة مريحة للمستخدم -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-4 space-y-4">
                 <h3 class="text-xs font-bold text-gold pb-2 border-b border-neutral-800/60">إثبات مديونية لعميل</h3>
-                
                 <div class="space-y-3 text-xs">
                     <div>
                         <label class="text-[10px] text-neutral-400 mb-1 block">اسم العميل / المستلم</label>
@@ -339,7 +300,7 @@
                     </div>
                     <div>
                         <label class="text-[10px] text-neutral-400 mb-1 block">رقم تليفون العميل</label>
-                        <input type="text" id="debtor-phone" placeholder="اختياري للاتصال والمتابعة" class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none">
+                        <input type="text" id="debtor-phone" placeholder="اختياري للمتابعة" class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none">
                     </div>
                     <div>
                         <label class="text-[10px] text-neutral-400 mb-1 block">المبلغ الآجل المستحق (ج)</label>
@@ -349,37 +310,29 @@
                         <label class="text-[10px] text-neutral-400 mb-1 block">البيان / السلع والمشتريات</label>
                         <textarea id="debt-details" rows="2" placeholder="تفاصيل المشتريات بالآجل..." class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none resize-none"></textarea>
                     </div>
-
-                    <button onclick="addManualDebt()" class="w-full bg-rose-500 text-white font-bold py-3.5 rounded-xl hover:bg-rose-600 transition shadow-xl shadow-rose-500/5 text-xs">
-                        تسجيل الديون بدفتر الآجل
-                    </button>
+                    <button onclick="addManualDebt()" class="w-full bg-rose-500 text-white font-bold py-3.5 rounded-xl hover:bg-rose-600 transition text-xs">تسجيل الديون بدفتر الآجل</button>
                 </div>
             </div>
 
-            <!-- قائمة مديونيات العملاء مع إمكانية تحصيل الدين -->
             <div class="bg-luxury border border-neutral-800 p-6 rounded-3xl lg:col-span-8 space-y-4">
                 <h3 class="text-xs font-bold text-rose-400">سجل حسابات العملاء المعلقة بالآجل</h3>
-                <div id="debts-list" class="space-y-3 max-h-[30rem] overflow-y-auto pr-1">
-                    <!-- سجل الديون يعرض هنا -->
-                    <div class="text-center py-12 text-xs text-neutral-500">لا توجد ديون مستحقة للتحصيل بالوقت الحالي.</div>
-                </div>
+                <div id="debts-list" class="space-y-3 max-h-[30rem] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </div>
 
 </div>
 
-<!-- ==================== الفوتر الذكي والتنبيهات المدمجة ==================== -->
 <footer class="bg-neutral-950 border-t border-neutral-900/80 py-4 text-center text-[10px] text-neutral-500 w-full mt-auto">
-    <span>نظام الإمبراطور المحاسبي المطور • صمم بالكامل ليعمل بشكل فوري على الهواتف، التابلت، والحواسيب.</span>
+    <span>نظام الإمبراطور المحاسبي المطور • صمم ليعمل بشكل فوري على الهواتف، التابلت، والحواسيب.</span>
 </footer>
 
-<!-- ==================== الكود البرمجي الديناميكي للبرنامج (JavaScript) ==================== -->
+<!-- ==================== الكود البرمجي الديناميكي (JavaScript) ==================== -->
 <script>
 let html5QrcodeScanner = null;
-let currentBasket = []; // سلة المبيعات الحالية لـ POS
+let currentBasket = []; 
+let isScannerOpen = false;
 
-// تنظيف وتجهيز عند التحميل الأولي والـ Splash Screen
 window.addEventListener('DOMContentLoaded', () => {
     setDefaultDate();
     const loader = document.getElementById('splash-loader');
@@ -406,26 +359,21 @@ function setDefaultDate() {
     document.getElementById('invoiceDate').value = today;
 }
 
-// نظام إدارة التبويبات الفخم
 function switchTab(tabId) {
-    // إخفاء كل التبويبات وإزالة تظليل الأزرار
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('nav button').forEach(btn => {
         btn.className = "px-4 py-2 text-xs font-semibold rounded-xl transition duration-300 text-neutral-400 hover:text-white";
     });
 
-    // تفعيل التبويب المختار وزر التبويب الخاص به
     document.getElementById(`tab-${tabId}`).classList.add('active');
     const activeBtn = document.getElementById(`tab-btn-${tabId}`);
     activeBtn.className = "px-4 py-2 text-xs font-semibold rounded-xl transition duration-300 bg-gold text-neutral-950 shadow-md";
     
-    // إيقاف الكاميرا في حالة الانتقال عن المخزن
-    if (tabId !== 'inventory') {
-        stopScanner();
+    if (tabId !== 'inventory' && isScannerOpen) {
+        toggleScanner();
     }
 }
 
-// عرض رسالة التنبيه الملكية
 function showToast(message, type = 'success') {
     const toast = document.getElementById('custom-toast');
     const iconWrapper = document.getElementById('toast-icon-wrapper');
@@ -447,32 +395,52 @@ function showToast(message, type = 'success') {
     }, 2800);
 }
 
-// قارئ الباركود بالكاميرا
-function startScanner() {
-    html5QrcodeScanner = new Html5Qrcode("reader");
-    const config = { fps: 15, qrbox: { width: 250, height: 140 } };
+// فتح وإغلاق الكاميرا والـ Scanner بشكل مستقر ومعالج مدمج
+function toggleScanner() {
+    const wrapper = document.getElementById('reader-wrapper');
+    const btn = document.getElementById('scanner-btn');
+    
+    if (!isScannerOpen) {
+        wrapper.classList.remove('hidden');
+        btn.innerText = "إغلاق الكاميرا ❌";
+        btn.className = "text-[10px] text-white bg-rose-600 border border-rose-700 px-3 py-1 rounded-lg font-bold";
+        isScannerOpen = true;
+        
+        html5QrcodeScanner = new Html5Qrcode("reader");
+        const config = { fps: 20, qrbox: { width: 260, height: 150 } };
 
-    html5QrcodeScanner.start(
-        { facingMode: "environment" },
-        config,
-        (decodedText) => {
-            document.getElementById('scan-result').innerText = "تمت قراءة باركود: " + decodedText;
-            document.getElementById('barcode').value = decodedText;
-            checkPriceHistory(decodedText);
-            stopScanner();
-            showToast("تم مسح الباركود بنجاح", 'success');
-        },
-        () => {}
-    ).catch(() => {
-        showToast("تأكد من إعطاء المتصفح صلاحية الكاميرا", 'error');
-    });
+        html5QrcodeScanner.start(
+            { facingMode: "environment" },
+            config,
+            (decodedText) => {
+                document.getElementById('scan-result').innerText = "تم التقاط باركود: " + decodedText;
+                document.getElementById('barcode').value = decodedText;
+                
+                // تشغيل الفحص وملء البيانات فوراً عند نجاح التصوير
+                checkPriceHistory(decodedText); 
+                
+                showToast("تم لقط الكود بنجاح", 'success');
+                toggleScanner(); // قفل الكاميرا لحفظ موارد الموبايل
+            },
+            () => {}
+        ).catch((err) => {
+            console.error(err);
+            showToast("تأكد من إعطاء صلاحية الكاميرا للموقع", 'error');
+            toggleScanner();
+        });
+    } else {
+        wrapper.classList.add('hidden');
+        btn.innerText = "فتح كاميرا الباركود 📷";
+        btn.className = "text-[10px] text-neutral-950 bg-gold border border-gold/10 px-3 py-1 rounded-lg font-bold";
+        isScannerOpen = false;
+        if (html5QrcodeScanner) {
+            html5QrcodeScanner.stop().then(() => {
+                html5QrcodeScanner = null;
+            }).catch(() => {});
+        }
+    }
 }
 
-function stopScanner() {
-    if (html5QrcodeScanner) { html5QrcodeScanner.stop().catch(()=>{}); }
-}
-
-// حسابات المخزون
 function calculate() {
     const wholesale = parseFloat(document.getElementById('wholesaleTotal').value) || 0;
     const qty = parseInt(document.getElementById('quantity').value) || 1;
@@ -484,7 +452,38 @@ function calculate() {
     document.getElementById('suggested').innerText = suggestedPrice.toFixed(2) + " ج";
 }
 
-// حفظ صنف بالمخزن
+// دالة فحص وتحديث الخانات تلقائيًا عند لقط الباركود
+function checkPriceHistory(barcode) {
+    if (!barcode) return;
+    const products = JSON.parse(localStorage.getItem('products')) || [];
+    const existingProduct = products.find(p => p.barcode === barcode);
+    const alertBox = document.getElementById('price-alert');
+
+    alertBox.classList.remove('hidden');
+
+    if (existingProduct) {
+        // ملء البيانات في خانات الإدخال مباشرة لتسجيلها أو تعديلها
+        document.getElementById('prodName').value = existingProduct.name;
+        document.getElementById('sellingPrice').value = existingProduct.sellPrice;
+        document.getElementById('wholesaleTotal').value = existingProduct.wholesale;
+        document.getElementById('quantity').value = existingProduct.qty;
+        
+        calculate(); // تحديث الحسابات
+
+        alertBox.className = "p-3 rounded-xl text-[10px] font-semibold border bg-gold/5 text-gold border-gold/10 block";
+        alertBox.innerHTML = `⚠️ الصنف متسجل مسبقاً باسم (${existingProduct.name}). تعديلك الحالي سيحدث بياناته.`;
+    } else {
+        // تصفية الخانات لتجهيز إدخال منتج جديد بالباركود الملقوط
+        document.getElementById('prodName').value = "";
+        document.getElementById('sellingPrice').value = "";
+        document.getElementById('wholesaleTotal').value = "";
+        document.getElementById('quantity').value = "12";
+        
+        alertBox.className = "p-3 rounded-xl text-[10px] font-semibold border bg-neutral-900/60 text-neutral-400 border-neutral-800 block";
+        alertBox.innerHTML = `✨ صنف جديد تماماً، ادخل الاسم والأسعار لحفظه بالمخزن الآن.`;
+    }
+}
+
 function saveProduct() {
     const barcode = document.getElementById('barcode').value;
     const name = document.getElementById('prodName').value || "منتج غير مسمى";
@@ -509,15 +508,15 @@ function saveProduct() {
 
     if (existingIndex !== -1 && barcode) {
         products[existingIndex] = newProduct;
-        showToast("تم تحديث السلعة بالمخزون! 🔄", 'success');
+        showToast("تم تحديث السلعة بنجاح! 🔄", 'success');
     } else {
         products.push(newProduct);
-        showToast("تم إضافة الصنف الجديد بنجاح! 🎉", 'success');
+        showToast("تم إضافة الصنف للمخزن! 🎉", 'success');
     }
 
     localStorage.setItem('products', JSON.stringify(products));
 
-    // تصفية المدخلات
+    // تنظيف الخانات بعد الحفظ
     document.getElementById('barcode').value = "";
     document.getElementById('prodName').value = "";
     document.getElementById('wholesaleTotal').value = "";
@@ -529,33 +528,12 @@ function saveProduct() {
     renderPOSProductSelector();
 }
 
-// فحص تاريخ الصنف القديم في الإدخال
-function checkPriceHistory(barcode) {
-    if (!barcode) return;
-    const products = JSON.parse(localStorage.getItem('products')) || [];
-    const existingProduct = products.find(p => p.barcode === barcode);
-    const alertBox = document.getElementById('price-alert');
-
-    alertBox.classList.remove('hidden');
-
-    if (existingProduct) {
-        document.getElementById('prodName').value = existingProduct.name;
-        alertBox.className = "p-3 rounded-xl text-[10px] font-semibold border bg-gold/5 text-gold border-gold/10 block";
-        alertBox.innerHTML = `⚠️ السعر القديم لـ (${existingProduct.name}) كان جملة القطعة: ${existingProduct.costPerPiece.toFixed(2)} ج.`;
-    } else {
-        alertBox.className = "p-3 rounded-xl text-[10px] font-semibold border bg-neutral-900/60 text-neutral-400 border-neutral-800 block";
-        alertBox.innerHTML = `✨ صنف جديد تماماً، استكمل ملء الخانات كالعادة.`;
-    }
-}
-
-// إعداد وتحميل البيانات بالكامل لجميع الأقسام
 function loadDashboard() {
     const products = JSON.parse(localStorage.getItem('products')) || [];
     const sales = JSON.parse(localStorage.getItem('sales_history')) || [];
     const debts = JSON.parse(localStorage.getItem('debts_registry')) || [];
     const searchQuery = document.getElementById('search-inventory').value.toLowerCase();
 
-    // 1. حساب وتحصيل إحصاءات لوحة القيادة
     let totalCapital = 0;
     let expectedProfit = 0;
     products.forEach(p => {
@@ -577,14 +555,12 @@ function loadDashboard() {
     document.getElementById('dash-today-sales').innerText = todaySales.toFixed(2) + " ج";
     document.getElementById('dash-total-debts').innerText = totalDebts.toFixed(2) + " ج";
 
-    // حساب الـ ROI (معدل العائد)
     let roi = 0;
     if (totalCapital > 0) { roi = Math.round((expectedProfit / totalCapital) * 100); }
     const chartPercent = Math.min(roi, 100);
     document.getElementById('roi-gauge-circle').setAttribute('stroke-dasharray', `${chartPercent}, 100`);
     document.getElementById('roi-percentage').innerText = `${roi}%`;
 
-    // 2. تحديث قائمة المخزن والجرد مع الفلترة والتحذير من نقص الكميات
     const container = document.getElementById('modern-products-list');
     container.innerHTML = "";
 
@@ -596,18 +572,16 @@ function loadDashboard() {
 
     filteredProducts.forEach((prod, index) => {
         const outOfStockWarning = prod.qty <= 5 ? 'border-rose-500/20 bg-rose-500/5' : 'border-neutral-800/85';
-        const qtyBadge = prod.qty <= 5 ? `<span class="bg-rose-500/10 text-rose-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">شارف على النفاد! 🚨</span>` : `<span class="bg-emerald-500/10 text-emerald-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">متوفر</span>`;
+        const qtyBadge = prod.qty <= 5 ? `<span class="bg-rose-500/10 text-rose-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">نواقص! 🚨</span>` : `<span class="bg-emerald-500/10 text-emerald-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">متوفر</span>`;
 
         container.innerHTML += `
             <div class="bg-neutral-900/40 p-4 rounded-2xl border ${outOfStockWarning} flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="font-bold text-xs text-neutral-200 block">${prod.name}</span>
-                        <span class="text-[9px] text-neutral-500">باركود: ${prod.barcode || 'غير مسجل'}</span>
+                        <span class="text-[9px] text-neutral-500">باركود: ${prod.barcode || 'يدوي'}</span>
                     </div>
-                    <button onclick="deleteProduct(${index})" class="text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition">
-                        🗑️
-                    </button>
+                    <button onclick="deleteProduct(${index})" class="text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition">🗑️</button>
                 </div>
                 <div class="flex items-center justify-between pt-2 border-t border-neutral-900 text-[10px] text-neutral-400">
                     <div class="space-y-1">
@@ -623,19 +597,18 @@ function loadDashboard() {
         `;
     });
 
-    // 3. تحديث الفواتير والمبيعات الأخيرة اليومية
     const recentSalesContainer = document.getElementById('recent-sales-list');
     recentSalesContainer.innerHTML = "";
     if (sales.length === 0) {
-        recentSalesContainer.innerHTML = `<div class="text-center py-6 text-neutral-500 text-[11px]">لا توجد فواتير تم بيعها اليوم.</div>`;
+        recentSalesContainer.innerHTML = `<div class="text-center py-6 text-neutral-500 text-[11px]">لا توجد مبيعات مسجلة اليوم.</div>`;
     } else {
         sales.slice().reverse().forEach((s) => {
             const payTypeBadge = s.type === 'cash' ? '<span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-md text-[9px]">نقدي</span>' : '<span class="text-rose-400 font-bold bg-rose-500/10 px-2 py-0.5 rounded-md text-[9px]">آجل</span>';
             recentSalesContainer.innerHTML += `
                 <div class="p-3 bg-neutral-950/40 rounded-xl border border-neutral-900 flex justify-between items-center gap-4">
                     <div>
-                        <span class="font-bold text-neutral-200 block">المشتري: ${s.clientName || 'عميل نقدي'}</span>
-                        <span class="text-[9px] text-neutral-500">${s.date} | ${s.itemsCount} سلع</span>
+                        <span class="font-bold text-neutral-200 block">المشتري: ${s.clientName}</span>
+                        <span class="text-[9px] text-neutral-500">${s.date} | ${s.itemsCount} أصناف</span>
                     </div>
                     <div class="text-left">
                         <span class="font-bold text-white block">${s.amount.toFixed(2)} ج</span>
@@ -656,7 +629,7 @@ function deleteProduct(index) {
     renderPOSProductSelector();
 }
 
-// ==================== وظائف سلة المشتريات (POS) ====================
+// ==================== سلة المشتريات والـ POS ====================
 function renderPOSProductSelector() {
     const products = JSON.parse(localStorage.getItem('products')) || [];
     const searchVal = document.getElementById('search-pos-products').value.toLowerCase();
@@ -678,7 +651,7 @@ function renderPOSProductSelector() {
                     <span class="text-[10px] text-gold">السعر: ${p.sellPrice.toFixed(2)} ج</span>
                 </div>
                 <div class="text-left text-[10px] text-neutral-400">
-                    <span>الكمية المتاحة: ${p.qty} ق</span>
+                    <span>المتاح: ${p.qty} ق</span>
                 </div>
             </button>
         `;
@@ -695,7 +668,7 @@ function addToBasket(barcode) {
     }
 
     if (prod.qty <= 0) {
-        showToast("نعتذر! الكمية بالمخزن منتهية تماماً.", "error");
+        showToast("الكمية بالمخزن منتهية تماماً.", "error");
         return;
     }
 
@@ -725,13 +698,12 @@ function renderBasket() {
     container.innerHTML = "";
 
     if (currentBasket.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 text-xs text-neutral-500">سلتك خالية تماماً؛ ابدأ بإضافة المنتجات.</div>`;
+        container.innerHTML = `<div class="text-center py-12 text-xs text-neutral-500">سلتك خالية تماماً؛ ابدأ بمسح الأصناف.</div>`;
         updateBasketTotal();
         return;
     }
 
     currentBasket.forEach((item, index) => {
-        const itemTotal = item.sellPrice * item.qtySelected;
         container.innerHTML += `
             <div class="bg-neutral-950/40 p-3.5 rounded-xl border border-neutral-900 flex items-center justify-between gap-4 text-xs">
                 <div>
@@ -758,7 +730,7 @@ function changeBasketQty(index, dir) {
 
     if (dir === 1) {
         if (item.qtySelected >= prodInStore.qty) {
-            showToast("الكمية المطلوبة تتجاوز رصيد المخزن", "error");
+            showToast("تجاوزت الرصيد المتاح بالمخزن", "error");
             return;
         }
         item.qtySelected += 1;
@@ -778,9 +750,7 @@ function removeFromBasket(index) {
 
 function updateBasketTotal() {
     let subtotal = 0;
-    currentBasket.forEach(item => {
-        subtotal += item.sellPrice * item.qtySelected;
-    });
+    currentBasket.forEach(item => { subtotal += item.sellPrice * item.qtySelected; });
 
     const discount = parseFloat(document.getElementById('pos-discount').value) || 0;
     const finalTotal = Math.max(subtotal - discount, 0);
@@ -794,10 +764,9 @@ function clearBasket() {
     renderBasket();
 }
 
-// إنهاء الفاتورة وطرحها من رصيد المخزن الفعلي
 function checkoutInvoice(type) {
     if (currentBasket.length === 0) {
-        showToast("قم بملء سلة الفاتورة أولاً بالسلع لبيعها!", "error");
+        showToast("سلة المبيعات فارغة!", "error");
         return;
     }
 
@@ -806,13 +775,12 @@ function checkoutInvoice(type) {
     const finalAmount = Math.max(subtotal - discount, 0);
 
     if (type === 'credit') {
-        const debtorName = prompt("برجاء إدخال اسم العميل لتسجيل الآجل بدفتر الديون:");
+        const debtorName = prompt("برجاء إدخال اسم العميل لقيد الفاتورة بالآجل:");
         if (!debtorName) {
-            showToast("يلزم إدخال اسم العميل لإتمام عملية البيع بالآجل!", "error");
+            showToast("يلزم اسم العميل للبيع الآجل!", "error");
             return;
         }
         
-        // حفظ الفاتورة في نظام الديون والآجل
         let debts = JSON.parse(localStorage.getItem('debts_registry')) || [];
         debts.push({
             name: debtorName,
@@ -823,27 +791,23 @@ function checkoutInvoice(type) {
             paid: false
         });
         localStorage.setItem('debts_registry', JSON.stringify(debts));
-        
         completeCheckoutProcess(finalAmount, debtorName, 'credit');
     } else {
-        completeCheckoutProcess(finalAmount, 'عميل نقدي سري', 'cash');
+        completeCheckoutProcess(finalAmount, 'عميل نقدي', 'cash');
     }
 }
 
 function completeCheckoutProcess(amount, clientName, type) {
-    // 1. تقليل الكميات من المخازن
     let products = JSON.parse(localStorage.getItem('products')) || [];
     currentBasket.forEach(basketItem => {
         const storeProd = products.find(p => p.barcode === basketItem.barcode);
         if (storeProd) {
             storeProd.qty -= basketItem.qtySelected;
-            // تحديث الأرباح الإجمالية لتتوافق مع ما تبقى
             storeProd.totalProfit = (storeProd.sellPrice - storeProd.costPerPiece) * storeProd.qty;
         }
     });
     localStorage.setItem('products', JSON.stringify(products));
 
-    // 2. تسجيل الفاتورة في تاريخ المبيعات
     let sales = JSON.parse(localStorage.getItem('sales_history')) || [];
     sales.push({
         clientName: clientName,
@@ -854,7 +818,7 @@ function completeCheckoutProcess(amount, clientName, type) {
     });
     localStorage.setItem('sales_history', JSON.stringify(sales));
 
-    showToast("🎉 تمت الفاتورة بنجاح وتحديث رصيد المخزن!", "success");
+    showToast("🎉 تم إصدار الفاتورة وتحديث المخازن!", "success");
     clearBasket();
     loadDashboard();
     renderPOSProductSelector();
@@ -862,19 +826,19 @@ function completeCheckoutProcess(amount, clientName, type) {
 }
 
 function clearSalesHistory() {
-    if (confirm("هل أنت متأكد من مسح جميع فواتير اليوم؟")) {
+    if (confirm("هل تريد تصفير مبيعات اليوم؟")) {
         localStorage.removeItem('sales_history');
-        showToast("تم تصفير سجل المبيعات والبدء من جديد", "success");
+        showToast("تم تصفير سجل المبيعات بنجاح", "success");
         loadDashboard();
     }
 }
 
-// ==================== وظائف الديون والآجل (Credit) ====================
+// ==================== حسابات الديون والآجل ====================
 function addManualDebt() {
     const name = document.getElementById('debtor-name').value;
     const phone = document.getElementById('debtor-phone').value || '---';
     const amount = parseFloat(document.getElementById('debt-amount').value) || 0;
-    const details = document.getElementById('debt-details').value || 'مديونية نقدية مباشرة';
+    const details = document.getElementById('debt-details').value || 'مديونية مباشرة';
 
     if (!name || amount <= 0) {
         showToast("يرجى ملء الاسم والمبلغ المستحق!", "error");
@@ -882,11 +846,7 @@ function addManualDebt() {
     }
 
     let debts = JSON.parse(localStorage.getItem('debts_registry')) || [];
-    debts.push({
-        name, phone, amount, details,
-        date: new Date().toISOString().split('T')[0],
-        paid: false
-    });
+    debts.push({ name, phone, amount, details, date: new Date().toISOString().split('T')[0], paid: false });
     localStorage.setItem('debts_registry', JSON.stringify(debts));
 
     document.getElementById('debtor-name').value = "";
@@ -894,7 +854,7 @@ function addManualDebt() {
     document.getElementById('debt-amount').value = "";
     document.getElementById('debt-details').value = "";
 
-    showToast("تم قيد الدين بالدفتر بنجاح", "success");
+    showToast("تم تسجيل المديونية بالدفتر", "success");
     loadDashboard();
     loadDebtsList();
 }
@@ -905,14 +865,14 @@ function loadDebtsList() {
     container.innerHTML = "";
 
     if (debts.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 text-xs text-neutral-500">لا توجد ديون مستحقة للتحصيل بالوقت الحالي.</div>`;
+        container.innerHTML = `<div class="text-center py-12 text-xs text-neutral-500">لا توجد ديون معلقة حالياً.</div>`;
         return;
     }
 
     debts.forEach((d, index) => {
         const paidStatusClass = d.paid ? 'opacity-50 line-through bg-emerald-950/20 border-emerald-950/30' : 'bg-neutral-900/40 border-rose-950/20';
-        const paidBadge = d.paid ? `<span class="bg-emerald-500/10 text-emerald-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">تم السداد ✅</span>` : `<span class="bg-rose-500/10 text-rose-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">معلق للتحصيل ⏳</span>`;
-        const actionBtn = d.paid ? '' : `<button onclick="payOffDebt(${index})" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 px-3.5 py-1.5 rounded-xl font-extrabold text-[10px] transition">تحصيل ودفع</button>`;
+        const paidBadge = d.paid ? `<span class="bg-emerald-500/10 text-emerald-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">تم السداد ✅</span>` : `<span class="bg-rose-500/10 text-rose-400 text-[9px] px-2.5 py-0.5 rounded-full font-bold">معلق ⏳</span>`;
+        const actionBtn = d.paid ? '' : `<button onclick="payOffDebt(${index})" class="bg-emerald-500 hover:bg-emerald-600 text-neutral-950 px-3.5 py-1.5 rounded-xl font-extrabold text-[10px] transition">تحصيل المديونية</button>`;
 
         container.innerHTML += `
             <div class="p-4 rounded-2xl border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs transition duration-300 ${paidStatusClass}">
@@ -928,7 +888,7 @@ function loadDebtsList() {
                     <span class="font-black text-rose-400 text-sm">${d.amount.toFixed(2)} ج</span>
                     <div class="flex gap-2">
                         ${actionBtn}
-                        <button onclick="deleteDebtRecord(${index})" class="text-rose-400 p-1.5 rounded-lg border border-neutral-800 bg-neutral-950 hover:bg-rose-500/10">🗑️</button>
+                        <button onclick="deleteDebtRecord(${index})" class="text-rose-400 p-1.5 rounded-lg border border-neutral-800 bg-neutral-950">🗑️</button>
                     </div>
                 </div>
             </div>
@@ -940,23 +900,22 @@ function payOffDebt(index) {
     let debts = JSON.parse(localStorage.getItem('debts_registry')) || [];
     debts[index].paid = true;
     localStorage.setItem('debts_registry', JSON.stringify(debts));
-    showToast("تم استلام المبلغ وقيد سداد الفاتورة! ✅", "success");
+    showToast("تم تحصيل المبلغ وإغلاق الحساب المعلق! ✅", "success");
     loadDashboard();
     loadDebtsList();
 }
 
 function deleteDebtRecord(index) {
-    if (confirm("هل أنت متأكد من حذف هذا السجل بشكل نهائي؟")) {
+    if (confirm("هل تريد حذف السجل؟")) {
         let debts = JSON.parse(localStorage.getItem('debts_registry')) || [];
         debts.splice(index, 1);
         localStorage.setItem('debts_registry', JSON.stringify(debts));
-        showToast("تم حذف سجل المديونية بنجاح", "success");
+        showToast("تم الحذف بنجاح", "success");
         loadDashboard();
         loadDebtsList();
     }
 }
 
-// تصدير إكسيل
 function exportToExcel() {
     const products = JSON.parse(localStorage.getItem('products')) || [];
     if (products.length === 0) {
