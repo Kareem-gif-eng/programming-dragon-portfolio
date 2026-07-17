@@ -233,7 +233,7 @@
                         </div>
                         <div>
                             <label class="text-[10px] text-neutral-400 mb-1 block">باركود السلعة</label>
-                            <input type="text" id="barcode" placeholder="امسح أو اكتب الباركود" class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none" oninput="checkPriceHistory(this.value)">
+                            <input type="text" id="barcode" placeholder="امسح أو اكتب الباركود" class="w-full bg-neutral-950 border border-neutral-800 p-2.5 rounded-xl text-white outline-none">
                         </div>
                     </div>
 
@@ -352,6 +352,26 @@ window.addEventListener('DOMContentLoaded', () => {
     loadDashboard();
     renderPOSProductSelector();
     loadDebtsList();
+
+    // تشغيل فحص الباركود تلقائيًا بمجرد الكتابة أو اللقط في خانة الإدخال
+    const barcodeInput = document.getElementById('barcode');
+    if(barcodeInput) {
+        barcodeInput.addEventListener('input', (e) => {
+            let barcodeValue = e.target.value.trim();
+            if (barcodeValue.length > 0) {
+                checkPriceHistory(barcodeValue);
+            }
+        });
+
+        // حماية لمنع تحديث الصفحة لو جهاز الاسكنر ضغط Enter تلقائيًا بعد القراءة
+        barcodeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                let barcodeValue = e.target.value.trim();
+                checkPriceHistory(barcodeValue);
+            }
+        });
+    }
 });
 
 function setDefaultDate() {
@@ -395,7 +415,6 @@ function showToast(message, type = 'success') {
     }, 2800);
 }
 
-// فتح وإغلاق الكاميرا والـ Scanner بشكل مستقر ومعالج مدمج
 function toggleScanner() {
     const wrapper = document.getElementById('reader-wrapper');
     const btn = document.getElementById('scanner-btn');
@@ -416,11 +435,10 @@ function toggleScanner() {
                 document.getElementById('scan-result').innerText = "تم التقاط باركود: " + decodedText;
                 document.getElementById('barcode').value = decodedText;
                 
-                // تشغيل الفحص وملء البيانات فوراً عند نجاح التصوير
                 checkPriceHistory(decodedText); 
                 
                 showToast("تم لقط الكود بنجاح", 'success');
-                toggleScanner(); // قفل الكاميرا لحفظ موارد الموبايل
+                toggleScanner(); 
             },
             () => {}
         ).catch((err) => {
@@ -452,7 +470,6 @@ function calculate() {
     document.getElementById('suggested').innerText = suggestedPrice.toFixed(2) + " ج";
 }
 
-// دالة فحص وتحديث الخانات تلقائيًا عند لقط الباركود
 function checkPriceHistory(barcode) {
     if (!barcode) return;
     const products = JSON.parse(localStorage.getItem('products')) || [];
@@ -462,18 +479,16 @@ function checkPriceHistory(barcode) {
     alertBox.classList.remove('hidden');
 
     if (existingProduct) {
-        // ملء البيانات في خانات الإدخال مباشرة لتسجيلها أو تعديلها
         document.getElementById('prodName').value = existingProduct.name;
         document.getElementById('sellingPrice').value = existingProduct.sellPrice;
         document.getElementById('wholesaleTotal').value = existingProduct.wholesale;
         document.getElementById('quantity').value = existingProduct.qty;
         
-        calculate(); // تحديث الحسابات
+        calculate(); 
 
         alertBox.className = "p-3 rounded-xl text-[10px] font-semibold border bg-gold/5 text-gold border-gold/10 block";
         alertBox.innerHTML = `⚠️ الصنف متسجل مسبقاً باسم (${existingProduct.name}). تعديلك الحالي سيحدث بياناته.`;
     } else {
-        // تصفية الخانات لتجهيز إدخال منتج جديد بالباركود الملقوط
         document.getElementById('prodName').value = "";
         document.getElementById('sellingPrice').value = "";
         document.getElementById('wholesaleTotal').value = "";
@@ -516,7 +531,6 @@ function saveProduct() {
 
     localStorage.setItem('products', JSON.stringify(products));
 
-    // تنظيف الخانات بعد الحفظ
     document.getElementById('barcode').value = "";
     document.getElementById('prodName').value = "";
     document.getElementById('wholesaleTotal').value = "";
@@ -629,7 +643,6 @@ function deleteProduct(index) {
     renderPOSProductSelector();
 }
 
-// ==================== سلة المشتريات والـ POS ====================
 function renderPOSProductSelector() {
     const products = JSON.parse(localStorage.getItem('products')) || [];
     const searchVal = document.getElementById('search-pos-products').value.toLowerCase();
@@ -833,7 +846,6 @@ function clearSalesHistory() {
     }
 }
 
-// ==================== حسابات الديون والآجل ====================
 function addManualDebt() {
     const name = document.getElementById('debtor-name').value;
     const phone = document.getElementById('debtor-phone').value || '---';
